@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modora by Jeevan | Civil Engineer, BIM Specialist & Hydrology Researcher</title>
+    
+    <!-- Meta & Open Graph Tags -->
+    <meta name="description" content="Modora by Jeevan — Personal Brand & Portfolio of Jeevan Joshi. NEC-Registered Civil Engineer, BIM Drafter & Modeller, Water Resources & Hydropower Analyst based in Kathmandu, Nepal.">
+    <meta name="keywords" content="Jeevan Joshi, Civil Engineering, Hydropower, Water Resources, SWAT Modelling, BIM, Revit, AutoCAD, GIS, Structural Engineering, Nepal Engineering Council">
+    <meta name="author" content="Jeevan Joshi">
+    <meta property="og:title" content="Modora by Jeevan | Civil Engineering & Sustainable Infrastructure">
+    <meta property="og:description" content="Engineering excellence, SWAT hydrological modelling, BIM workflows, and sustainable infrastructure consultancy by Jeevan Joshi.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230F172A'/%3E%3Ccircle cx='600' cy='315' r='180' fill='none' stroke='%2314B8A6' stroke-width='4'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-weight='bold' font-size='64' fill='%23F8FAFC' text-anchor='middle' dominant-baseline='middle'%3EMODORA%3C/text%3E%3C/svg%3E">
+    
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 24V8l8 10 8-10v16' stroke='%2314B8A6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='22' r='2' fill='%23F59E0B'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & SYSTEM VARIABLES
+           ========================================================================== */
+        :root {
+            --primary: #0F172A;
+            --primary-light: #1E293B;
+            --secondary: #2563EB;
+            --accent: #14B8A6;
+            --accent-glow: rgba(20, 184, 166, 0.35);
+            --highlight: #F59E0B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --bg-main: #0B1120;
+            --bg-card: rgba(30, 41, 59, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --grid-line: rgba(37, 99, 235, 0.12);
+            --font-heading: 'Sora', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="light"] {
+            --primary: #FFFFFF;
+            --primary-light: #F1F5F9;
+            --secondary: #2563EB;
+            --accent: #0D9488;
+            --accent-glow: rgba(13, 148, 136, 0.25);
+            --highlight: #D97706;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --bg-main: #F8FAFC;
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(15, 23, 42, 0.08);
+            --glass-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
+            --grid-line: rgba(37, 99, 235, 0.07);
+        }
+
+        /* ==========================================================================
+           2. BASE STYLES & RESET
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 110px 0;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(20, 184, 166, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .section-title-wrap {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-glow);
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 15px 35px rgba(20, 184, 166, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--highlight), #D97706);
+            color: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           3. LOADING SCREEN & SCROLL PROGRESS
+           ========================================================================== */
+        #loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: #0F172A;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+
+        #loading-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #F8FAFC;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .loader-logo span {
+            color: #14B8A6;
+        }
+
+        .loader-bar {
+            width: 180px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563EB, #14B8A6, #F59E0B);
+            animation: loadAnim 1.8s ease-in-out forwards;
+        }
+
+        @keyframes loadAnim {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent), var(--highlight));
+            z-index: 1001;
+            transition: width 0.1s ease-out;
+        }
+
+        /* ==========================================================================
+           4. NAVIGATION BAR
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 48px);
+            max-width: 1240px;
+            height: 64px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .theme-toggle:hover {
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            color: var(--text-main);
+            font-size: 1.3rem;
+            padding: 4px;
+        }
+
+        /* Mobile Menu Drawer */
+        .mobile-menu {
+            position: fixed;
+            top: 90px;
+            left: 24px;
+            right: 24px;
+            background: var(--bg-card);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 999;
+            transform: translateY(-20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION & ANIMATED CANVAS BACKGROUND
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            padding-bottom: 60px;
+            overflow: hidden;
+        }
+
+        #blueprint-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero-typing-wrap {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 24px;
+            min-height: 2.2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: var(--highlight);
+            margin-left: 6px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Profile Visual Stack */
+        .hero-profile-wrap {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card-glow {
+            position: relative;
+            width: 320px;
+            height: 380px;
+            border-radius: 24px;
+            padding: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+        }
+
+        .profile-img-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary-light), var(--bg-main));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar-icon {
+            font-size: 4.5rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .profile-name-tag {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .profile-sub-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .floating-tag {
+            position: absolute;
+            padding: 10px 18px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: float 4s ease-in-out infinite alternate;
+        }
+
+        .tag-1 { top: -20px; left: -20px; border-left: 3px solid var(--accent); }
+        .tag-2 { bottom: -20px; right: -10px; border-left: 3px solid var(--highlight); animation-delay: -2s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-12px); }
+        }
+
+        /* ==========================================================================
+           6. ABOUT SECTION & TIMELINE
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+        }
+
+        .bio-box {
+            padding: 36px;
+        }
+
+        .bio-box p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.02rem;
+        }
+
+        .philosophy-quote {
+            margin-top: 24px;
+            padding: 20px 24px;
+            border-left: 4px solid var(--highlight);
+            background: rgba(245, 158, 11, 0.08);
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .milestones-card {
+            padding: 36px;
+        }
+
+        .mini-timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .mini-timeline::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--glass-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -24px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--highlight);
+            text-transform: uppercase;
+        }
+
+        .timeline-title {
+            font-size: 1rem;
+            margin: 4px 0;
+        }
+
+        .timeline-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. SKILLS DASHBOARD
+           ========================================================================== */
+        .tab-filter-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent-glow);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            padding: 24px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-name i {
+            color: var(--accent);
+        }
+
+        .skill-percentage {
+            font-weight: 700;
+            color: var(--highlight);
+            font-size: 0.95rem;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           8. FEATURED PROJECTS GRID & MODAL
+           ========================================================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .project-thumb {
+            height: 190px;
+            background: linear-gradient(135deg, var(--primary-light), var(--bg-main));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .project-thumb-icon {
+            font-size: 3.5rem;
+            color: var(--accent);
+            opacity: 0.4;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-thumb-icon {
+            transform: scale(1.15);
+            opacity: 0.8;
+            color: var(--highlight);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .project-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--glass-border);
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .project-actions .btn {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        /* Modal Details Window */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 36px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--glass-border);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* ==========================================================================
+           9. ACADEMIC JOURNEY
+           ========================================================================== */
+        .journey-timeline {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .journey-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--secondary), var(--accent), var(--highlight));
+        }
+
+        .journey-node {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 40px;
+            position: relative;
+            margin-bottom: 48px;
+            width: 50%;
+        }
+
+        .journey-node:nth-child(even) {
+            align-self: flex-end;
+            margin-left: 50%;
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 40px;
+        }
+
+        .journey-dot {
+            position: absolute;
+            right: -10px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 4px solid var(--accent);
+            z-index: 2;
+        }
+
+        .journey-node:nth-child(even) .journey-dot {
+            right: auto;
+            left: -10px;
+        }
+
+        .journey-content {
+            padding: 28px;
+            width: 100%;
+        }
+
+        .journey-year {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--highlight);
+            margin-bottom: 6px;
+        }
+
+        /* ==========================================================================
+           10. CERTIFICATIONS & BLOG SECTIONS
+           ========================================================================== */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .cert-card {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .cert-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 18px auto;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .blog-card {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .blog-title {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        /* ==========================================================================
+           11. STATISTICS & ROADMAP
+           ========================================================================== */
+        .stats-banner {
+            padding: 60px 36px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(20, 184, 166, 0.15));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 36px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .roadmap-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            position: relative;
+        }
+
+        .roadmap-step {
+            padding: 28px;
+            position: relative;
+            border-top: 4px solid var(--glass-border);
+        }
+
+        .roadmap-step.active {
+            border-top-color: var(--accent);
+        }
+
+        .step-number {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--highlight);
+            margin-bottom: 8px;
+        }
+
+        /* ==========================================================================
+           12. RESUME & CONTACT SECTION
+           ========================================================================== */
+        .resume-preview-box {
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 40px;
+        }
+
+        .contact-info-card {
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent-glow);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .form-card {
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* ==========================================================================
+           13. BACK-TO-TOP & FOOTER
+           ========================================================================== */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 900;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #back-to-top:hover {
+            transform: translateY(-4px);
+            background: var(--accent);
+        }
+
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--text-main);
+        }
+
+        /* Scroll Reveal Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero-content-grid,
+            .about-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-profile-wrap {
+                margin-top: 20px;
+            }
+
+            .journey-timeline::before {
+                left: 20px;
+            }
+
+            .journey-node,
+            .journey-node:nth-child(even) {
+                width: 100%;
+                margin-left: 0;
+                padding-left: 50px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .journey-dot,
+            .journey-node:nth-child(even) .journey-dot {
+                left: 10px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .section-padding {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. Animated Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-logo">MODORA <span>BY JEEVAN</span></div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- 2. Fixed Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- 3. Navigation Header -->
+    <nav class="navbar">
+        <a href="#home" class="nav-logo">MODORA <span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-menu" id="mobile-drawer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#blog">Blog</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <main>
+        <!-- 4 & 5. Hero Section with Canvas Background -->
+        <section class="hero-section" id="home">
+            <canvas id="blueprint-canvas"></canvas>
+            <div class="container">
+                <div class="hero-content-grid">
+                    <div class="hero-text-col reveal">
+                        <div class="hero-badge">
+                            <i class="fa-solid fa-certificate"></i> NEC Registered Licensed Engineer
+                        </div>
+                        <h1 class="hero-title">Jeevan Joshi</h1>
+                        <div class="hero-typing-wrap">
+                            <span id="typing-text"></span><span class="typing-cursor"></span>
+                        </div>
+                        <p class="hero-description">
+                            Civil Engineering Graduate & BIM Drafter specializing in SWAT hydrological modelling, water resources engineering, structural design, and data-driven infrastructure solutions.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Explore Projects</a>
+                            <a href="#resume" class="btn btn-gold"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
+                            <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+                        </div>
+                    </div>
+                    <div class="hero-profile-wrap reveal">
+                        <div class="profile-card-glow">
+                            <div class="profile-img-placeholder">
+                                <i class="fa-solid fa-user-tie profile-avatar-icon"></i>
+                                <div class="profile-name-tag">Jeevan Joshi</div>
+                                <div class="profile-sub-tag">Civil Engineer & BIM Modeller</div>
+                            </div>
+                        </div>
+                        <div class="floating-tag tag-1">
+                            <i class="fa-solid fa-droplet" style="color: var(--accent);"></i> SWAT & Hydrology
+                        </div>
+                        <div class="floating-tag tag-2">
+                            <i class="fa-solid fa-location-dot" style="color: var(--highlight);"></i> Kathmandu, Nepal
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. About Section -->
+        <section class="section-padding" id="about">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">About Modora</span>
+                    <h2 class="section-title">Engineering Excellence & Innovation</h2>
+                    <p class="section-desc">Bridging academic research, digital drafting precision, and sustainable consulting.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="glass-card bio-box reveal">
+                        <h3>Biography & Philosophy</h3>
+                        <p style="margin-top: 16px;">
+                            I am a Civil Engineering Graduate from Khwopa College of Engineering (Tribhuvan University IOE) and an NEC-registered professional engineer. Currently serving as a BIM Drafter for international workflows, I build precise Revit models and structural drawing sets.
+                        </p>
+                        <p>
+                            My research focus centers around Water Resources, Hydropower Scenario Analysis, and SWAT Basin Modelling (CMIP6 climate integrations). My goal is to evolve into a leading Engineering Consultant establishing sustainable infrastructure frameworks.
+                        </p>
+                        <div class="philosophy-quote">
+                            "Building sustainable solutions through engineering precision, computational innovation, and data-driven design."
+                        </div>
+                    </div>
+
+                    <div class="glass-card milestones-card reveal">
+                        <h3>Key Milestones</h3>
+                        <div class="mini-timeline" style="margin-top: 20px;">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2026 - Present</div>
+                                <div class="timeline-title">BIM Drafter & Offshore Specialist</div>
+                                <div class="timeline-desc">Delivering Revit structural models & detailed engineering drawing sets.</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2026</div>
+                                <div class="timeline-title">NEC Engineering Council License</div>
+                                <div class="timeline-desc">Officially registered as a Licensed Civil Engineer in Nepal.</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2021 - 2026</div>
+                                <div class="timeline-title">B.E. Civil Engineering Degree</div>
+                                <div class="timeline-desc">Graduated from Khwopa College of Engineering (TU IOE).</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Skills Dashboard -->
+        <section class="section-padding" id="skills">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Competencies</span>
+                    <h2 class="section-title">Skills & Software Dashboard</h2>
+                    <p class="section-desc">Comprehensive proficiency across civil design, modelling, and analytics.</p>
+                </div>
+
+                <div class="tab-filter-row reveal">
+                    <button class="filter-btn active" data-filter="all">All Skills</button>
+                    <button class="filter-btn" data-filter="engineering">Engineering</button>
+                    <button class="filter-btn" data-filter="modelling">Modelling & Software</button>
+                    <button class="filter-btn" data-filter="analytics">Analytics & Research</button>
+                </div>
+
+                <div class="skills-grid" id="skills-container">
+                    <!-- Dynamic Skill Cards inserted via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Featured Projects Grid -->
+        <section class="section-padding" id="projects">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Portfolio</span>
+                    <h2 class="section-title">Featured Engineering Projects</h2>
+                    <p class="section-desc">Selected technical studies, hydrological models, and BIM projects.</p>
+                </div>
+
+                <div class="projects-grid" id="projects-container">
+                    <!-- Dynamic Project Cards inserted via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Academic Journey Section -->
+        <section class="section-padding" id="journey">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Education</span>
+                    <h2 class="section-title">Academic & Research Journey</h2>
+                    <p class="section-desc">Milestones in civil engineering education and practical fieldwork.</p>
+                </div>
+
+                <div class="journey-timeline">
+                    <div class="journey-node reveal">
+                        <div class="journey-dot"></div>
+                        <div class="glass-card journey-content">
+                            <div class="journey-year">2021 - 2026</div>
+                            <h3>Bachelor of Civil Engineering</h3>
+                            <p class="section-desc">Khwopa College of Engineering (TU IOE)</p>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">
+                                Comprehensive study of structural analysis, hydrology, fluid mechanics, survey camp execution, and RCC design.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="journey-node reveal">
+                        <div class="journey-dot"></div>
+                        <div class="glass-card journey-content">
+                            <div class="journey-year">2025 - 2026</div>
+                            <h3>SWAT Hydrological Basin Thesis</h3>
+                            <p class="section-desc">Marsyangdi River Basin Thesis</p>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">
+                                Executed SWAT calibration using SUFI-2 in SWAT-CUP, integrating CMIP6 climate projections for hydropower scenarios.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="journey-node reveal">
+                        <div class="journey-dot"></div>
+                        <div class="glass-card journey-content">
+                            <div class="journey-year">2026</div>
+                            <h3>Nepal Engineering Council (NEC) Registration</h3>
+                            <p class="section-desc">Professional License</p>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--text-muted);">
+                                Passed the national engineering examination and certified as a licensed professional civil engineer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Certifications Showcase -->
+        <section class="section-padding" id="certs">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Qualifications</span>
+                    <h2 class="section-title">Certifications & Training</h2>
+                    <p class="section-desc">Formal accreditations, software workshops, and field credentials.</p>
+                </div>
+
+                <div class="certs-grid">
+                    <div class="glass-card cert-card reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h3>GIS Training Certification</h3>
+                        <p class="section-desc" style="margin-top: 6px;">CESS Pulchowk Campus</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">Spatial analysis, digital elevation models, & watershed mapping.</p>
+                    </div>
+
+                    <div class="glass-card cert-card reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-draw-polygon"></i></div>
+                        <h3>AutoCAD & BIM Drafting</h3>
+                        <p class="section-desc" style="margin-top: 6px;">Khwopa College Workshop</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">Architectural drafting, structural Detailing, & Revit workflows.</p>
+                    </div>
+
+                    <div class="glass-card cert-card reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-cubes"></i></div>
+                        <h3>SketchUp 3D Modelling</h3>
+                        <p class="section-desc" style="margin-top: 6px;">Khwopa College Training</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">3D structural visualization and conceptual building renders.</p>
+                    </div>
+
+                    <div class="glass-card cert-card reveal">
+                        <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+                        <h3>NEC Registered License</h3>
+                        <p class="section-desc" style="margin-top: 6px;">Nepal Engineering Council</p>
+                        <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">Licensed Civil Engineer credential for legal practice in Nepal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Engineering Blog Section -->
+        <section class="section-padding" id="blog">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Insights</span>
+                    <h2 class="section-title">Engineering Articles & Writing</h2>
+                    <p class="section-desc">Perspectives on water resources, BIM automation, and career development.</p>
+                </div>
+
+                <div class="blog-grid">
+                    <article class="glass-card blog-card reveal">
+                        <div class="blog-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Research Note</span>
+                            <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3 class="blog-title">Hydropower Scenario Modelling with SWAT in Mountain Basins</h3>
+                        <p class="section-desc" style="margin-bottom: 20px;">
+                            How SWAT and CMIP6 climate models help predict streamflow variability and reservoir capacity in Himalayan river basins.
+                        </p>
+                        <a href="#contact" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; align-self: flex-start;">Read Article</a>
+                    </article>
+
+                    <article class="glass-card blog-card reveal">
+                        <div class="blog-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Technical Note</span>
+                            <span><i class="fa-regular fa-clock"></i> 4 min read</span>
+                        </div>
+                        <h3 class="blog-title">BIM & Revit Workflows in Modern Civil Practice</h3>
+                        <p class="section-desc" style="margin-bottom: 20px;">
+                            Transitioning 2D CAD drafting into intelligent 3D BIM models for international offshore design teams.
+                        </p>
+                        <a href="#contact" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; align-self: flex-start;">Read Article</a>
+                    </article>
+
+                    <article class="glass-card blog-card reveal">
+                        <div class="blog-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Career Growth</span>
+                            <span><i class="fa-regular fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3 class="blog-title">Bridging Academic Civil Research into Infrastructure Consultancy</h3>
+                        <p class="section-desc" style="margin-bottom: 20px;">
+                            Key lessons learned moving from undergraduate thesis work to professional engineering practice and licensing.
+                        </p>
+                        <a href="#contact" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.85rem; align-self: flex-start;">Read Article</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Animated Statistics Counters -->
+        <section class="section-padding" id="stats">
+            <div class="container">
+                <div class="stats-banner reveal">
+                    <div>
+                        <div class="stat-num" data-target="15">0</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div>
+                        <div class="stat-num" data-target="25">0</div>
+                        <div class="stat-label">Reports Prepared</div>
+                    </div>
+                    <div>
+                        <div class="stat-num" data-target="4">0</div>
+                        <div class="stat-label">Major Research Studies</div>
+                    </div>
+                    <div>
+                        <div class="stat-num" data-target="10">0</div>
+                        <div class="stat-label">Technical Skills</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. Professional Goals Roadmap -->
+        <section class="section-padding" id="roadmap">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Career Vision</span>
+                    <h2 class="section-title">Professional Goals Roadmap</h2>
+                    <p class="section-desc">My structured trajectory toward becoming a leading engineering consultant.</p>
+                </div>
+
+                <div class="roadmap-container">
+                    <div class="glass-card roadmap-step active reveal">
+                        <div class="step-number">PHASE 01</div>
+                        <h3>Graduate Engineer</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;">
+                            Degree completion, SWAT hydrological thesis research, and technical reporting fundamentals.
+                        </p>
+                    </div>
+
+                    <div class="glass-card roadmap-step active reveal">
+                        <div class="step-number">PHASE 02</div>
+                        <h3>Licensed Engineer & BIM Specialist</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;">
+                            NEC registration, international BIM drafting workflows, Revit structural modelling, and drafting.
+                        </p>
+                    </div>
+
+                    <div class="glass-card roadmap-step reveal">
+                        <div class="step-number">PHASE 03</div>
+                        <h3>Engineering Consultant</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;">
+                            Leading water resources analysis, hydropower consultancy, and detailed structural design projects under Modora.
+                        </p>
+                    </div>
+
+                    <div class="glass-card roadmap-step reveal">
+                        <div class="step-number">PHASE 04</div>
+                        <h3>Infrastructure Leader</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;">
+                            Directing sustainable infrastructure projects, hydrologic climate adaptations, and research initiatives.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. Resume Section -->
+        <section class="section-padding" id="resume">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Curriculum Vitae</span>
+                    <h2 class="section-title">Resume Preview</h2>
+                    <p class="section-desc">A summary of qualifications, education, and software tools.</p>
+                </div>
+
+                <div class="glass-card resume-preview-box reveal">
+                    <div class="resume-header">
+                        <div>
+                            <h2>Jeevan Raj Joshi</h2>
+                            <p class="section-desc">NEC-Registered Civil Engineer | BIM Drafter & Hydrology Analyst</p>
+                        </div>
+                        <a href="assets/CV_Jeevan_Raj_Joshi.pdf" download class="btn btn-primary">
+                            <i class="fa-solid fa-download"></i> Download Full CV (PDF)
+                        </a>
+                    </div>
+                    <div class="about-grid">
+                        <div>
+                            <h4><i class="fa-solid fa-briefcase" style="color: var(--accent);"></i> Experience</h4>
+                            <p style="margin-top: 8px; font-weight: 600;">Junior BIM Drafter & Modeller (Offshore)</p>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">2026 - Present | Remote Consultancy Support</p>
+                            <ul style="margin-top: 8px; font-size: 0.9rem; color: var(--text-muted); padding-left: 18px;">
+                                <li>Drafting structural building drawing sets in Revit and AutoCAD.</li>
+                                <li>Collaborating on international BIM delivery standards.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4><i class="fa-solid fa-graduation-cap" style="color: var(--accent);"></i> Education</h4>
+                            <p style="margin-top: 8px; font-weight: 600;">B.E. Civil Engineering</p>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Khwopa College of Engineering (TU IOE)</p>
+                            <p style="margin-top: 10px; font-weight: 600;">Key Technical Tools</p>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Revit, AutoCAD, SWAT, SWAT-CUP, ArcGIS, SketchUp, MS Excel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15. Contact Section -->
+        <section class="section-padding" id="contact">
+            <div class="container">
+                <div class="section-title-wrap reveal">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Build Together</h2>
+                    <p class="section-desc">Open for engineering consultancy, research collaborations, and project inquiries.</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="glass-card contact-info-card reveal">
+                        <h3>Contact Information</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            Feel free to reach out for consultancy, BIM workflows, or SWAT hydrological research discussions.
+                        </p>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Email</div>
+                                <strong>joshijeevan124@gmail.com</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">Location</div>
+                                <strong>Kathmandu Valley, Nepal</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">LinkedIn</div>
+                                <a href="https://linkedin.com" target="_blank" style="color: var(--accent);"><strong>Connect on LinkedIn</strong></a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">GitHub</div>
+                                <a href="https://github.com" target="_blank" style="color: var(--accent);"><strong>View GitHub Repositories</strong></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card form-card reveal">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="form-name">Your Full Name</label>
+                                <input type="text" id="form-name" class="form-control" placeholder="e.g. Er. Ram Shrestha" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-email">Email Address</label>
+                                <input type="email" id="form-email" class="form-control" placeholder="name@domain.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <input type="text" id="form-subject" class="form-control" placeholder="Engineering Inquiry / Project Consultancy" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <textarea id="form-message" class="form-control" rows="5" placeholder="Write your project details or message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fa-solid fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Project Details -->
+    <div class="modal-overlay" id="project-modal">
+        <div class="glass-card modal-card">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div id="modal-body-content"></div>
+        </div>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- 16 & 17. Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Modora by Jeevan</strong> &mdash; Building sustainable solutions through engineering, innovation, and data-driven design.</p>
+            <p style="margin-top: 8px;">&copy; 2026 Jeevan Joshi. All Rights Reserved. NEC Reg. Licensed Civil Engineer.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       JAVASCRIPT: INTERACTION LOGIC & ANIMATIONS
+       ========================================================================== -->
+    <script>
+        /* ===== 1. DATA SOURCES ===== */
+        const SKILLS_DATA = [
+            { name: "Civil Engineering", level: 90, cat: "engineering", icon: "fa-compass-drafting" },
+            { name: "Hydropower Analysis", level: 80, cat: "analytics", icon: "fa-water" },
+            { name: "Structural Engineering", level: 85, cat: "engineering", icon: "fa-building-shield" },
+            { name: "Water Resource Engineering", level: 88, cat: "analytics", icon: "fa-droplet" },
+            { name: "AutoCAD Drafting", level: 95, cat: "modelling", icon: "fa-vector-square" },
+            { name: "Revit & BIM Workflows", level: 88, cat: "modelling", icon: "fa-cubes" },
+            { name: "GIS & ArcSWAT", level: 85, cat: "modelling", icon: "fa-map-location-dot" },
+            { name: "Data Analysis (SWAT-CUP)", level: 82, cat: "analytics", icon: "fa-chart-pie" },
+            { name: "Technical Writing & Reports", level: 90, cat: "analytics", icon: "fa-file-lines" }
+        ];
+
+        const PROJECTS_DATA = [
+            {
+                id: 1,
+                title: "Hydropower Scenario Analysis & SWAT Modelling",
+                desc: "Hydrological streamflow modelling of Upper Marsyangdi Basin with SWAT-CUP SUFI-2 calibration and CMIP6 climate integration.",
+                badge: "Research Thesis",
+                icon: "fa-water",
+                tags: ["SWAT", "ArcGIS", "SWAT-CUP", "Hydrology"],
+                detail: "Modeled streamflow trends and climate scenarios for the Marsyangdi River Basin. Conducted parameter sensitivity analysis, calibration, and uncertainty validation to assist hydropower forecasting."
+            },
+            {
+                id: 2,
+                title: "Structural Design & RCC Building Estimation",
+                desc: "Complete structural analysis, CAD detailing, structural drawing preparation, and BOQ estimation for multi-story residential structures.",
+                badge: "Structural",
+                icon: "fa-building-user",
+                tags: ["AutoCAD", "Excel BOQ", "RCC Design"],
+                detail: "Prepared architectural and structural drawing sets for a multi-storey RCC frame building in compliance with Nepal National Building Code guidelines."
+            },
+            {
+                id: 3,
+                title: "GIS Spatial Analysis & Watershed Delineation",
+                desc: "Terrain elevation modeling, slope classification, land use mapping, and stream network extraction using ArcGIS.",
+                badge: "GIS & Spatial",
+                icon: "fa-map",
+                tags: ["ArcGIS", "DEM", "Spatial Data"],
+                detail: "Generated contour maps, catchment boundary delineations, and river layout maps for engineering site feasibility studies."
+            },
+            {
+                id: 4,
+                title: "Offshore BIM & Revit Structural Modelling",
+                desc: "Developing 3D Revit models and structural drafting sets for international engineering consulting projects.",
+                badge: "BIM Specialist",
+                icon: "fa-cube",
+                tags: ["Revit", "BIM", "Structural Drafting"],
+                detail: "Working with offshore engineering standards to produce clean, clash-detected 3D BIM models and 2D documentation sets."
+            },
+            {
+                id: 5,
+                title: "Topographic Survey & Contour Mapping",
+                desc: "Comprehensive engineering survey camp execution including traversing, leveling, and contour plot generation.",
+                badge: "Field Survey",
+                icon: "fa-route",
+                tags: ["Total Station", "Leveling", "Survey Camp"],
+                detail: "Field measurements, control network establishment, and topographical plot generation during engineering survey camp."
+            },
+            {
+                id: 6,
+                title: "Sustainable Infrastructure Initiative",
+                desc: "Concept models and design frameworks for eco-friendly public infrastructure and stormwater management systems.",
+                badge: "Future Vision",
+                icon: "fa-leaf",
+                tags: ["Sustainability", "Infrastructure", "Green Engineering"],
+                detail: "Conceptual research into eco-friendly structural materials and sustainable urban drainage systems (SUDS)."
+            }
+        ];
+
+        /* ===== 2. LOADING SCREEN & INITIALIZATION ===== */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('fade-out');
+            }, 600);
+            renderSkills('all');
+            renderProjects();
+            initTypewriter();
+            initBlueprintCanvas();
+        });
+
+        /* ===== 3. SCROLL PROGRESS & NAVBAR ===== */
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            // Back to Top Visibility
+            const backTop = document.getElementById('back-to-top');
+            if (winScroll > 400) {
+                backTop.classList.add('show');
+            } else {
+                backTop.classList.remove('show');
+            }
+
+            // Scroll Reveal Activation
+            handleScrollReveal();
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* ===== 4. THEME TOGGLE (DARK/LIGHT) ===== */
+        const themeBtn = document.getElementById('theme-btn');
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            themeBtn.innerHTML = targetTheme === 'dark' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+        });
+
+        /* ===== 5. MOBILE DRAWER NAVIGATION ===== */
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        hamburgerBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('open');
+        });
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+        });
+
+        /* ===== 6. DYNAMIC TYPING EFFECT ===== */
+        function initTypewriter() {
+            const roles = [
+                "Civil Engineering Graduate",
+                "SWAT Hydrological Modeller",
+                "BIM Drafter & Revit Specialist",
+                "Future Infrastructure Consultant"
+            ];
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+            const target = document.getElementById('typing-text');
+
+            function type() {
+                const currentRole = roles[roleIdx];
+                if (isDeleting) {
+                    target.textContent = currentRole.substring(0, charIdx - 1);
+                    charIdx--;
+                } else {
+                    target.textContent = currentRole.substring(0, charIdx + 1);
+                    charIdx++;
+                }
+
+                let speed = isDeleting ? 40 : 80;
+                if (!isDeleting && charIdx === currentRole.length) {
+                    speed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    speed = 500;
+                }
+                setTimeout(type, speed);
+            }
+            type();
+        }
+
+        /* ===== 7. RENDER SKILLS & FILTERING ===== */
+        function renderSkills(filterCategory) {
+            const container = document.getElementById('skills-container');
+            container.innerHTML = '';
+            
+            const filtered = filterCategory === 'all' 
+                ? SKILLS_DATA 
+                : SKILLS_DATA.filter(s => s.cat === filterCategory);
+
+            filtered.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'glass-card skill-card reveal active';
+                card.innerHTML = `
+                    <div class="skill-header">
+                        <div class="skill-name"><i class="fa-solid ${s.icon}"></i> ${s.name}</div>
+                        <div class="skill-percentage">${s.level}%</div>
+                    </div>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" style="width: ${s.level}%;"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                renderSkills(e.target.getAttribute('data-filter'));
+            });
+        });
+
+        /* ===== 8. RENDER PROJECTS & MODAL ===== */
+        function renderProjects() {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = '';
+
+            PROJECTS_DATA.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'glass-card project-card reveal';
+                card.innerHTML = `
+                    <div class="project-thumb">
+                        <i class="fa-solid ${p.icon} project-thumb-icon"></i>
+                        <span class="project-badge">${p.badge}</span>
+                    </div>
+                    <div class="project-body">
+                        <h3 class="project-title">${p.title}</h3>
+                        <p class="project-desc">${p.desc}</p>
+                        <div class="project-tags">
+                            ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-outline" onclick="openModal(${p.id})"><i class="fa-solid fa-circle-info"></i> View Details</button>
+                            <a href="https://github.com" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openModal(id) {
+            const p = PROJECTS_DATA.find(item => item.id === id);
+            if(!p) return;
+            const modal = document.getElementById('project-modal');
+            const body = document.getElementById('modal-body-content');
+            body.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <i class="fa-solid ${p.icon}" style="font-size: 2rem; color: var(--accent);"></i>
+                    <h2>${p.title}</h2>
+                </div>
+                <div class="project-tags" style="margin-bottom: 20px;">
+                    ${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}
+                </div>
+                <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">${p.detail}</p>
+                <div style="display: flex; gap: 14px;">
+                    <a href="#contact" onclick="closeModal()" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Discuss Project</a>
+                    <a href="https://github.com" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> Code Repository</a>
+                </div>
+            `;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.remove('active');
+        }
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if(e.target.id === 'project-modal') closeModal();
+        });
+
+        /* ===== 9. ANIMATED COUNTERS ON SCROLL ===== */
+        let countersAnimated = false;
+        function animateCounters() {
+            const statsSection = document.getElementById('stats');
+            if(!statsSection) return;
+            const rect = statsSection.getBoundingClientRect();
+            if(rect.top < window.innerHeight && !countersAnimated) {
+                countersAnimated = true;
+                document.querySelectorAll('.stat-num').forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    let count = 0;
+                    const speed = target / 30;
+                    const update = () => {
+                        count += speed;
+                        if(count < target) {
+                            counter.innerText = Math.ceil(count) + '+';
+                            setTimeout(update, 40);
+                        } else {
+                            counter.innerText = target + '+';
+                        }
+                    };
+                    update();
+                });
+            }
+        }
+
+        /* ===== 10. SCROLL REVEAL FUNCTION ===== */
+        function handleScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 120;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+            animateCounters();
+        }
+        window.addEventListener('load', handleScrollReveal);
+
+        /* ===== 11. CONTACT FORM HANDLER ===== */
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            alert(`Thank you ${name}! Your message has been prepared for transmission. Er. Jeevan Joshi will respond shortly.`);
+            e.target.reset();
+        });
+
+        /* ===== 12. CANVAS ANIMATED BLUEPRINT GRID & FLOWING WATER ===== */
+        function initBlueprintCanvas() {
+            const canvas = document.getElementById('blueprint-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            let offset = 0;
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Blueprint Grid
+                ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--grid-line').trim();
+                ctx.lineWidth = 1;
+                const gridSize = 48;
+
+                for (let x = 0; x < width; x += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y < height; y += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // Flowing Topographic Lines
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(20, 184, 166, 0.18)';
+                ctx.lineWidth = 2;
+
+                offset += 0.5;
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    for (let x = 0; x < width; x += 10) {
+                        const y = Math.sin((x + offset + i * 150) * 0.005) * 40 + (height * 0.3 + i * 120);
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
