@@ -57,8 +57,8 @@ Welcome to the official repository and online presence of **Jeevan Joshi**, a Ne
 
 - **Portfolio Site:** [Modora by Jeevan](#) *(Link your deployment here)*
 - **Email:** [joshijeevan124@gmail.com](mailto:joshijeevan124@gmail.com)
-- **LinkedIn:** [linkedin.com/in/your-handle](https://linkedin.com)
-- **GitHub:** [github.com/your-username](https://github.com)
+- **LinkedIn:** [linkedin.com/in/your-handle]([https://linkedin.com](https://www.linkedin.com/in/jeevan-joshi-b4404233b/))
+- **GitHub:** [github.com/your-username](https://joshijeevan.github.io)
 
 ---
 *Building sustainable solutions through engineering, innovation, and continuous learning.*
